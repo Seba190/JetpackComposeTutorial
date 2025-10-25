@@ -5,6 +5,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,10 +33,11 @@ class MainActivity : ComponentActivity() {
         setContent {
             JetpackComposeTutorialTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
+                    /*Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
-                    )
+                    )*/
+                    ButtonText()
                 }
             }
         }
@@ -148,9 +152,50 @@ fun MediaItem() {
                 .fillMaxWidth()
                 .background(Color.Green),
         ){
-            Text(text = "Title 1")
+
 
         }
+        Box(contentAlignment = Alignment.Center,
+        modifier = Modifier.fillMaxWidth()
+            .background(MaterialTheme.colorScheme.secondary)
+            .padding(16.dp)){ Text(text = "Title 1")
+
+        }
+    }
+}
+
+/*@Preview( showBackground = true, widthDp = 200, heightDp = 100)
+@Composable
+fun ButtonText(){
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ){
+        Text("Hello World!", modifier = Modifier
+            .background(Color.Cyan)
+            .border(2.dp, Color.Blue)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .background(Color.LightGray)
+            .border(2.dp, Color.Red)
+            .padding(8.dp)
+            )
+    }
+}*/
+
+//@Preview( showBackground = true, widthDp = 200, heightDp = 100)
+@Composable
+fun ButtonText(){
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ){
+        Text("Hello World!", modifier = Modifier
+            .clickable{}
+            .background(Color.Cyan)
+            .border(2.dp, Color.Blue)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+
+        )
     }
 }
 
