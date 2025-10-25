@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">JetpackComposeTutorial</string>
+    <string name="lorem">Hola como estas, soy Sebastián Valenzuela y esto es un buen texto para probar en la aplicación.</string>
 </resources>

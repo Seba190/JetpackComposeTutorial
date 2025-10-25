@@ -1,5 +1,6 @@
 package com.sebastian.jetpackcomposetutorial
 
+import ads_mobile_sdk.h4
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -21,9 +22,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.sp
 import com.sebastian.jetpackcomposetutorial.ui.theme.JetpackComposeTutorialTheme
 
 class MainActivity : ComponentActivity() {
@@ -32,7 +44,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             JetpackComposeTutorialTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(modifier = Modifier.fillMaxSize()) {
                     /*Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
@@ -158,7 +170,7 @@ fun MediaItem() {
         Box(contentAlignment = Alignment.Center,
         modifier = Modifier.fillMaxWidth()
             .background(MaterialTheme.colorScheme.secondary)
-            .padding(16.dp)){ Text(text = "Title 1")
+            .padding(16.dp)){ Text(text = "Title 1", style = MaterialTheme.typography.bodySmall)
 
         }
     }
@@ -182,20 +194,34 @@ fun ButtonText(){
     }
 }*/
 
-//@Preview( showBackground = true, widthDp = 200, heightDp = 100)
+//@Preview( showBackground = true, widthDp = 400, heightDp = 200)
 @Composable
-fun ButtonText(){
+fun ButtonText() {
     Box(
         modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
-    ){
-        Text("Hello World!", modifier = Modifier
-            .clickable{}
-            .background(Color.Cyan)
-            .border(2.dp, Color.Blue)
-            .padding(horizontal = 16.dp, vertical = 8.dp)
-
-        )
+    ) {
+        Text(text = stringResource(id = R.string.lorem),
+            color = Color.Red,
+            fontSize = 25.sp,
+            fontStyle = FontStyle.Italic,
+            fontWeight = FontWeight.ExtraBold,
+            fontFamily = FontFamily.Cursive,
+            letterSpacing = 5.sp,
+            textDecoration = TextDecoration.LineThrough,
+            textAlign = TextAlign.Justify,
+            lineHeight = 2.em,
+        maxLines = 3,
+            softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            /*onTextLayout =*/
+            style = MaterialTheme.typography.labelMedium.copy(
+                shadow = Shadow(
+                    offset = Offset(10f,10f),
+                    blurRadius = 10f,
+                    color = Color.Black.copy(alpha = 0.5f)
+                )
+            ))
     }
 }
 
