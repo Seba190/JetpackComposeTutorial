@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,15 +17,25 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.PlayCircleOutline
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -36,6 +47,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import coil.compose.AsyncImage
+import coil.compose.AsyncImagePainter
+import coil.compose.rememberAsyncImagePainter
+import coil.request.ImageRequest
+import coil.transform.CircleCropTransformation
+import coil.transform.RoundedCornersTransformation
+import coil.transform.Transformation
+import com.google.android.libraries.ads.mobile.sdk.common.Image
 import com.sebastian.jetpackcomposetutorial.ui.theme.JetpackComposeTutorialTheme
 
 class MainActivity : ComponentActivity() {
@@ -44,13 +63,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             JetpackComposeTutorialTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) {
+               // Scaffold(modifier = Modifier.fillMaxSize()) {
                     /*Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
                     )*/
-                    ButtonText()
-                }
+                // ButtonText()
+                    MediaItem()
+               // }
             }
         }
     }
@@ -161,9 +181,41 @@ fun MediaItem() {
         Box(
             modifier = Modifier
                 .height(200.dp)
-                .fillMaxWidth()
-                .background(Color.Green),
+                .fillMaxWidth(),
+            contentAlignment = Alignment.Center
+
         ){
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data("https://picsum.photos/200/200")
+                    .crossfade(true)
+                   /* .transformations(
+                        CircleCropTransformation(),
+                        RoundedCornersTransformation(10f)
+                    )*/
+                   // .transformations(CircleCropTransformation())
+                    .build(),
+               // model = "https://picsum.photos/300/300", // URL de ejemplo
+                contentDescription = "Imagen aleatoria",
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop
+            )
+            Icon(imageVector = Icons.Default.PlayCircleOutline,
+                 contentDescription = null,
+                modifier = Modifier.size(92.dp),
+                tint = Color.White
+            )
+            //Image(painter = rememberAsyncImagePainter(model ="https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Full_Moon_Luc_Viatour.jpg/330px-Full_Moon_Luc_Viatour.jpg" ),
+             //   contentDescription = "Descripción de la imagen")
+           /* AsyncImage(
+                model = "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Full_Moon_Luc_Viatour.jpg/330px-Full_Moon_Luc_Viatour.jpg",
+                contentDescription = "Persona desde Unsplash",
+                modifier = Modifier
+                    .size(200.dp)
+                    .clip(RoundedCornerShape(8.dp)),
+                contentScale = ContentScale.Crop
+            )*/
+
 
 
         }
