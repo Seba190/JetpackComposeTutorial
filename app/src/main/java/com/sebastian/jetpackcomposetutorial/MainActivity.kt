@@ -21,10 +21,17 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayCircleOutline
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -39,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -53,6 +61,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             JetpackComposeTutorialTheme {
+                var (value, onValueChange) = rememberSaveable{ mutableStateOf("")} //guarda al girar la pantalla
                // Scaffold(modifier = Modifier.fillMaxSize()) {
                     /*Greeting(
                         name = "Android",
@@ -60,7 +69,8 @@ class MainActivity : ComponentActivity() {
                     )*/
                 // ButtonText()
                     //MediaListItem()
-                    MediaList()
+                   // MediaList()
+                StateExample(value, onValueChange)
                // }
             }
         }
@@ -177,7 +187,57 @@ fun MediaList(){
         }
     }
 }*/
-@Preview
+/*@Preview(showBackground = true, widthDp = 400, heightDp = 400)
+@Composable
+fun StateExample(){
+  var text = remember{ mutableStateOf("")}
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(64.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        TextField(value = text.value, onValueChange = {text.value = it},
+            modifier = Modifier.fillMaxWidth())
+        Text(text = text.value,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color.Yellow)
+                .padding(8.dp))
+        Button(onClick = { text.value = "" },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = text.value.isNotEmpty()) {
+            Text(text = "Clear")
+        }
+    }
+}*/
+//@Preview(showBackground = true, widthDp = 400, heightDp = 400)
+@Composable
+fun StateExample(value: String, onValueChange: (String) -> Unit){
+   // var text by remember{ mutableStateOf("")} no guarda al girar la pantalla
+    //var text by rememberSaveable{ mutableStateOf("")} //guarda al girar la pantalla
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(64.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        TextField(value = value, onValueChange = {onValueChange(it)},
+            modifier = Modifier.fillMaxWidth())
+        Text(text = value,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color.Yellow)
+                .padding(8.dp))
+        Button(onClick = { onValueChange("") },
+            modifier = Modifier.fillMaxWidth(),
+            enabled = value.isNotEmpty()) {
+            Text(text = "Clear")
+        }
+    }
+}
+
+//@Preview
 @Composable
 fun MediaList(){
     LazyVerticalGrid(
