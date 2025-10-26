@@ -20,12 +20,19 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.PlayCircleOutline
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,12 +63,42 @@ import coil.request.ImageRequest
 import com.sebastian.jetpackcomposetutorial.ui.theme.JetpackComposeTutorialTheme
 
 class MainActivity : ComponentActivity() {
+    @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             JetpackComposeTutorialTheme {
-                var (value, onValueChange) = rememberSaveable{ mutableStateOf("")} //guarda al girar la pantalla
+               Scaffold(
+                   topBar = {
+                       TopAppBar(title = {
+                           Text(stringResource(R.string.app_name))
+                       },
+                           navigationIcon = {
+                               IconButton(onClick = {}) {
+                                   Icon(imageVector = Icons.Default.Menu,
+                                   contentDescription = null)
+                               }
+                           },
+                           actions = {
+                               IconButton(onClick = {}) {
+                                   Icon(
+                                       imageVector = Icons.Default.Search,
+                                       contentDescription = null
+                                   )
+                               }
+                               IconButton(onClick = {}) {
+                                   Icon(
+                                       imageVector = Icons.Default.Share,
+                                       contentDescription = null
+                                   )
+                               }
+                           })
+                   }
+               )
+                {
+                   MediaList(modifier = Modifier.padding(it))
+               }
                // Scaffold(modifier = Modifier.fillMaxSize()) {
                     /*Greeting(
                         name = "Android",
@@ -70,7 +107,8 @@ class MainActivity : ComponentActivity() {
                 // ButtonText()
                     //MediaListItem()
                    // MediaList()
-                StateExample(value, onValueChange)
+               // var (value, onValueChange) = rememberSaveable{ mutableStateOf("")} //guarda al girar la pantalla
+               // StateExample(value, onValueChange)
                // }
             }
         }
@@ -239,11 +277,12 @@ fun StateExample(value: String, onValueChange: (String) -> Unit){
 
 //@Preview
 @Composable
-fun MediaList(){
+fun MediaList(modifier: Modifier){
     LazyVerticalGrid(
         contentPadding = PaddingValues(2.dp),
        // columns = GridCells.Fixed(2)
         columns = GridCells.Adaptive(150.dp),
+        modifier = modifier
         //verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         items(getMedia()){ item ->
