@@ -61,4 +61,5 @@ dependencies {
 
     implementation(libs.coil)
     implementation(libs.material.icons.extended)
+    implementation(libs.compose.navigation)
 }

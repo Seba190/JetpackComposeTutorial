@@ -33,7 +33,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import coil.annotation.ExperimentalCoilApi
+import com.sebastian.jetpackcomposetutorial.ui.screens.detail.DetailScreen
 import com.sebastian.jetpackcomposetutorial.ui.screens.main.MainScreen
 import com.sebastian.jetpackcomposetutorial.ui.theme.JetpackComposeTutorialTheme
 
@@ -46,7 +52,19 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             JetpackComposeTutorialTheme {
-              MainScreen()
+                val navController = rememberNavController()
+                NavHost(navController = navController, startDestination = "main"){
+                   composable("main"){
+                       MainScreen(navController)
+                   }
+                    composable("detail/{mediaId}",
+                        arguments = listOf(navArgument("mediaId"){type = NavType.IntType})) {
+                        backStackEntry ->
+                        val id = backStackEntry.arguments?.getInt("mediaId")
+                        requireNotNull(id) { "Media ID cannot be null" }
+                        DetailScreen(id)
+                    }
+                }
                // Scaffold(modifier = Modifier.fillMaxSize()) {
                     /*Greeting(
                         name = "Android",

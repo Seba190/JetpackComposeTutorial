@@ -2,6 +2,7 @@ package com.sebastian.jetpackcomposetutorial.ui.screens.main
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -26,7 +27,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import coil.annotation.ExperimentalCoilApi
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -36,7 +37,7 @@ import com.sebastian.jetpackcomposetutorial.model.getMedia
 
 //@Preview
 @Composable
-fun MediaList(modifier: Modifier){
+fun MediaList(modifier: Modifier, navController: NavHostController){
     LazyVerticalGrid(
         contentPadding = PaddingValues(dimensionResource(R.dimen.padding_xsmall)),
         // columns = GridCells.Fixed(2)
@@ -45,15 +46,15 @@ fun MediaList(modifier: Modifier){
         //verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         items(getMedia()){ item ->
-            MediaListItem(item, Modifier.padding(dimensionResource(R.dimen.padding_xsmall)))
+            MediaListItem(item,navController, Modifier.padding(dimensionResource(R.dimen.padding_xsmall)))
         }
     }
 }
 //@Preview(showBackground = true)
 @Composable
-fun MediaListItem(item: MediaItem, modifier: Modifier) {
+fun MediaListItem(item: MediaItem, navController: NavHostController, modifier: Modifier) {
     Column(
-        modifier = modifier
+        modifier = modifier.clickable { navController.navigate("detail/${item.id}") }
     ) {
         Box(
             modifier = Modifier
@@ -110,12 +111,12 @@ fun MediaListItem(item: MediaItem, modifier: Modifier) {
     }
 }
 
-@Preview
+/*@Preview
 @Composable
 @ExperimentalFoundationApi
 @ExperimentalCoilApi
 fun MediaListPreview(){
     MediaList(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
     )
-}
+}*/
