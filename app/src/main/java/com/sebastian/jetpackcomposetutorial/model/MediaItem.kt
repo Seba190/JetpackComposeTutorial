@@ -1,6 +1,6 @@
-package com.sebastian.jetpackcomposetutorial
+package com.sebastian.jetpackcomposetutorial.model
 
-import com.sebastian.jetpackcomposetutorial.MediaItem.*
+import com.sebastian.jetpackcomposetutorial.model.MediaItem.*
 
 data class MediaItem (
     val id: Int,
