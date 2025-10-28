@@ -1,5 +1,6 @@
 package com.sebastian.jetpackcomposetutorial.ui.screens.main
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,6 +17,9 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayCircleOutline
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CardElevation
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,6 +31,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil.annotation.ExperimentalCoilApi
 import coil.compose.AsyncImage
@@ -53,9 +58,26 @@ fun MediaList(modifier: Modifier, navController: NavHostController){
 //@Preview(showBackground = true)
 @Composable
 fun MediaListItem(item: MediaItem, navController: NavHostController, modifier: Modifier) {
-    Column(
+    Card(
+        modifier = modifier.clickable { navController.navigate("detail/${item.id}") },
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 4.dp,
+            pressedElevation = 8.dp,
+            focusedElevation = 8.dp,
+            hoveredElevation = 6.dp,
+            disabledElevation = 0.dp
+        ),
+        border = BorderStroke(1.dp, Color.LightGray),
+        colors = CardDefaults.cardColors(
+            containerColor = Color.Blue,           // Color de fondo
+            contentColor = Color.White             // Color del contenido (texto, etc.)
+        )
+
+
+    )
+    /*Column(
         modifier = modifier.clickable { navController.navigate("detail/${item.id}") }
-    ) {
+    )*/ {
         Box(
             modifier = Modifier
                 .height(dimensionResource(R.dimen.cell_thumb_height))
